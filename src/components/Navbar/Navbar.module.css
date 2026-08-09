@@ -1,0 +1,13 @@
+.navbar {
+  padding: 2rem 4rem;
+}
+
+.navList {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2rem;
+}
+
+.navItem {
+  cursor: pointer;
+}
