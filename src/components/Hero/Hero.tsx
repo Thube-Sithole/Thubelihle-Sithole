@@ -1,10 +1,11 @@
 import styles from "./Hero.module.css";
+import Brain from "../Brain/Brain";
 
 function Hero() {
   return (
-    <section className={styles.hero}>
+    <section id="home" className={styles.hero}>
       <div className={styles.left}>
-        <p className={styles.role}>AI Engineer</p>
+        <p className={styles.role}>AI ENGINEER</p>
 
         <h1 className={styles.name}>
           THUBELIHLE
@@ -19,19 +20,21 @@ function Hero() {
         </h2>
 
         <p className={styles.description}>
-          Building intelligent systems at the intersection of engineering,
-          medicine, and artificial intelligence.
+          Building intelligent systems at the intersection of
+          engineering, medicine, and artificial intelligence.
         </p>
 
-        <button className={styles.button}>
+        <a href="#projects" className={styles.button}>
           Explore Projects →
-        </button>
+        </a>
+
+        <p className={styles.system}>
+          MEDICINE <span>/</span> ENGINEERING <span>/</span> INTELLIGENCE
+        </p>
       </div>
 
       <div className={styles.right}>
-        <div className={styles.brainPlaceholder}>
-          Brain
-        </div>
+        <Brain />
       </div>
     </section>
   );

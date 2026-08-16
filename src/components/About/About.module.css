@@ -1,0 +1,158 @@
+.about {
+  min-height: 100vh;
+
+  padding: 140px 6vw;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+
+  align-items: center;
+  gap: 6vw;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   CONTENT
+   ========================================================= */
+
+.content {
+  max-width: 850px;
+}
+
+
+/* =========================================================
+   LABEL
+   ========================================================= */
+
+.label {
+  margin-bottom: 32px;
+
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+
+  color: #777777;
+}
+
+
+/* =========================================================
+   TITLE
+   ========================================================= */
+
+.title {
+  max-width: 900px;
+
+  margin: 0;
+
+  font-size: clamp(42px, 5vw, 72px);
+  line-height: 1.05;
+
+  font-weight: 400;
+  letter-spacing: -0.045em;
+
+  color: #111111;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+   ========================================================= */
+
+.description {
+  max-width: 650px;
+
+  margin-top: 32px;
+
+  font-size: 16px;
+  line-height: 1.7;
+
+  color: #555555;
+}
+
+
+/* =========================================================
+   LINK
+   ========================================================= */
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  width: fit-content;
+
+  margin-top: 42px;
+
+  font-size: 13px;
+
+  color: #111111;
+
+  transition: gap 0.25s ease;
+}
+
+.link span {
+  font-size: 16px;
+}
+
+.link:hover {
+  gap: 18px;
+}
+
+
+/* =========================================================
+   VISUAL
+   ========================================================= */
+
+.visual {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .about {
+    grid-template-columns: 1fr;
+
+    padding: 120px 6vw;
+  }
+
+  .visual {
+    margin-top: 60px;
+
+    justify-content: flex-start;
+  }
+}
+
+
+@media (max-width: 600px) {
+  .about {
+    min-height: auto;
+
+    padding: 100px 24px;
+  }
+
+  .title {
+    font-size: 40px;
+    line-height: 1.08;
+  }
+
+  .title br {
+    display: none;
+  }
+
+  .description {
+    font-size: 15px;
+  }
+
+  .visual {
+    margin-top: 50px;
+  }
+}

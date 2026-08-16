@@ -1,0 +1,226 @@
+.visual {
+  position: relative;
+
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 1 / 1;
+
+  overflow: hidden;
+
+  background: #ffffff;
+}
+
+
+/* =========================================================
+   GRID
+   ========================================================= */
+
+.grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(#f1f1f1 1px, transparent 1px),
+    linear-gradient(90deg, #f1f1f1 1px, transparent 1px);
+
+  background-size: 22px 22px;
+
+  opacity: 0.7;
+}
+
+
+/* =========================================================
+   DISCIPLINE NODES
+   ========================================================= */
+
+.node {
+  position: absolute;
+
+  width: 64px;
+  height: 64px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #cfcfcf;
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.92);
+
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #555;
+
+  z-index: 3;
+
+  transition:
+    transform 0.4s ease,
+    border-color 0.4s ease,
+    color 0.4s ease;
+}
+
+
+.node:hover {
+  transform: scale(1.08);
+  border-color: #7890d8;
+  color: #536fc5;
+}
+
+
+.medicine {
+  top: 18%;
+  left: 18%;
+}
+
+
+.engineering {
+  bottom: 18%;
+  left: 18%;
+}
+
+
+.intelligence {
+  top: 50%;
+  right: 14%;
+  transform: translateY(-50%);
+}
+
+
+.intelligence:hover {
+  transform: translateY(-50%) scale(1.08);
+}
+
+
+/* =========================================================
+   CONNECTIONS
+   ========================================================= */
+
+.connectionOne,
+.connectionTwo,
+.connectionThree {
+  position: absolute;
+
+  height: 1px;
+
+  background: #cfcfcf;
+
+  transform-origin: left center;
+
+  z-index: 1;
+}
+
+
+.connectionOne {
+  width: 40%;
+  top: 37%;
+  left: 29%;
+
+  transform: rotate(16deg);
+}
+
+
+.connectionTwo {
+  width: 40%;
+  top: 63%;
+  left: 29%;
+
+  transform: rotate(-16deg);
+}
+
+
+.connectionThree {
+  width: 34%;
+  top: 50%;
+  left: 49%;
+
+  transform: rotate(0deg);
+}
+
+
+/* =========================================================
+   CORE
+   ========================================================= */
+
+.core {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 18px;
+  height: 18px;
+
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #bfc8e8;
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  z-index: 4;
+
+  animation: pulse 3s ease-in-out infinite;
+}
+
+
+.coreDot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #6f86d6;
+}
+
+
+/* =========================================================
+   LABEL
+   ========================================================= */
+
+.coreLabel {
+  position: absolute;
+
+  left: 50%;
+  bottom: 13%;
+
+  transform: translateX(-50%);
+
+  font-size: 9px;
+  letter-spacing: 0.2em;
+
+  color: #888;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   ANIMATION
+   ========================================================= */
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(111, 134, 214, 0);
+  }
+
+  50% {
+    box-shadow: 0 0 0 10px rgba(111, 134, 214, 0.08);
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 800px) {
+  .visual {
+    max-width: 420px;
+  }
+}

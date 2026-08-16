@@ -1,0 +1,239 @@
+.experience {
+  padding: 160px 6vw 180px;
+}
+
+.label {
+  margin-bottom: 32px;
+
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: #555;
+}
+
+.introduction {
+  margin-bottom: 100px;
+}
+
+.heading {
+  max-width: 900px;
+
+  margin: 0;
+
+  font-size: clamp(42px, 5vw, 72px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+
+/* =========================================================
+   EXPERIENCE LIST
+   ========================================================= */
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.role {
+  display: grid;
+
+  /*
+    EXACTLY the same philosophy as Projects:
+    
+    meta | content | visual
+  */
+  grid-template-columns: 180px 1fr 42%;
+
+  gap: 50px;
+
+  padding: 32px 0;
+
+  border-top: 1px solid #d9d9d9;
+}
+
+.role:last-child {
+  border-bottom: 1px solid #d9d9d9;
+}
+
+
+/* =========================================================
+   META
+   ========================================================= */
+
+.meta {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  font-size: 10px;
+  letter-spacing: 0.15em;
+
+  color: #777;
+}
+
+.number {
+  margin: 0;
+
+  color: #111;
+}
+
+.category {
+  margin: 0;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   CONTENT
+   ========================================================= */
+
+.content {
+  display: flex;
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  min-height: 280px;
+}
+
+
+/* =========================================================
+   VISUAL
+   ========================================================= */
+
+.visual {
+  position: relative;
+
+  min-height: 280px;
+
+  overflow: hidden;
+
+  background: #fafafa;
+
+  border: 1px solid #eeeeee;
+
+  transition:
+    border-color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.role:hover .visual {
+  border-color: #d4d4d4;
+
+  transform: translateY(-3px);
+}
+
+
+/* =========================================================
+   DETAILS
+   ========================================================= */
+
+.details {
+  margin-top: 28px;
+}
+
+.details h3 {
+  margin: 0 0 14px;
+
+  font-size: 26px;
+  font-weight: 400;
+
+  letter-spacing: -0.02em;
+}
+
+.roleTitle {
+  margin: 0 0 18px;
+
+  font-size: 13px;
+
+  color: #555;
+}
+
+.description {
+  max-width: 480px;
+
+  margin: 0;
+
+  font-size: 14px;
+  line-height: 1.7;
+
+  color: #666;
+}
+
+
+/* =========================================================
+   TAGS
+   ========================================================= */
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin-top: 28px;
+}
+
+.tags span {
+  padding: 6px 10px;
+
+  border: 1px solid #ddd;
+
+  border-radius: 999px;
+
+  font-size: 10px;
+  letter-spacing: 0.05em;
+
+  color: #666;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .role {
+    grid-template-columns: 100px 1fr;
+  }
+
+  .visual {
+    grid-column: 2;
+  }
+}
+
+
+@media (max-width: 700px) {
+  .experience {
+    padding: 110px 24px 130px;
+  }
+
+  .introduction {
+    margin-bottom: 70px;
+  }
+
+  .role {
+    display: flex;
+    flex-direction: column;
+
+    gap: 25px;
+  }
+
+  .content {
+    min-height: auto;
+  }
+
+  .visual {
+    min-height: 240px;
+  }
+
+  .meta {
+    flex-direction: row;
+
+    justify-content: space-between;
+  }
+}

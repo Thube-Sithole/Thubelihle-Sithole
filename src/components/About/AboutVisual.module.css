@@ -1,0 +1,90 @@
+.visual {
+  width: min(38vw, 520px);
+  aspect-ratio: 1;
+
+  position: relative;
+}
+
+.svg {
+  width: 100%;
+  height: 100%;
+}
+
+
+/* =========================================================
+   ANATOMY
+   ========================================================= */
+
+.anatomy {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 1.2;
+  opacity: 0.45;
+}
+
+
+/* =========================================================
+   STRUCTURE
+   ========================================================= */
+
+.structure {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+
+/* =========================================================
+   CONNECTIONS
+   ========================================================= */
+
+.connection {
+  stroke: var(--text-secondary);
+  stroke-width: 1;
+  opacity: 0.65;
+}
+
+
+/* =========================================================
+   NODES
+   ========================================================= */
+
+.node {
+  fill: var(--text-primary);
+}
+
+.active {
+  fill: var(--accent);
+
+  animation: pulse 3s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   MOTION
+   ========================================================= */
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+    transform-origin: 250px 225px;
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 800px) {
+  .visual {
+    width: min(75vw, 420px);
+  }
+}
