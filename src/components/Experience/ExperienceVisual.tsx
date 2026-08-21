@@ -1,3 +1,5 @@
+import "./ExperienceVisual.css";
+
 type ExperienceVisualProps = {
   type: "precise" | "nms" | "liberty";
 };
@@ -27,7 +29,11 @@ function ExperienceVisual({ type }: ExperienceVisualProps) {
             </pattern>
           </defs>
 
-          <rect width="600" height="340" fill="url(#medicalGrid)" />
+          <rect
+            width="600"
+            height="340"
+            fill="url(#medicalGrid)"
+          />
 
           {/* Skull */}
           <ellipse
@@ -173,7 +179,11 @@ function ExperienceVisual({ type }: ExperienceVisualProps) {
             </pattern>
           </defs>
 
-          <rect width="600" height="340" fill="url(#miningGrid)" />
+          <rect
+            width="600"
+            height="340"
+            fill="url(#miningGrid)"
+          />
 
           {/* Mountain / quarry */}
           <path
@@ -218,14 +228,50 @@ function ExperienceVisual({ type }: ExperienceVisualProps) {
           />
 
           {/* Conveyor supports */}
-          <line x1="370" y1="202" x2="370" y2="265" stroke="#aaa" />
-          <line x1="445" y1="170" x2="445" y2="235" stroke="#aaa" />
+          <line
+            x1="370"
+            y1="202"
+            x2="370"
+            y2="265"
+            stroke="#aaa"
+          />
+
+          <line
+            x1="445"
+            y1="170"
+            x2="445"
+            y2="235"
+            stroke="#aaa"
+          />
 
           {/* Material flow */}
-          <circle cx="350" cy="209" r="4" fill="#8b8b8b" />
-          <circle cx="390" cy="192" r="4" fill="#8b8b8b" />
-          <circle cx="430" cy="175" r="4" fill="#8b8b8b" />
-          <circle cx="470" cy="158" r="4" fill="#8b8b8b" />
+          <circle
+            cx="350"
+            cy="209"
+            r="4"
+            fill="#8b8b8b"
+          />
+
+          <circle
+            cx="390"
+            cy="192"
+            r="4"
+            fill="#8b8b8b"
+          />
+
+          <circle
+            cx="430"
+            cy="175"
+            r="4"
+            fill="#8b8b8b"
+          />
+
+          <circle
+            cx="470"
+            cy="158"
+            r="4"
+            fill="#8b8b8b"
+          />
 
           <text
             x="30"
@@ -264,7 +310,11 @@ function ExperienceVisual({ type }: ExperienceVisualProps) {
           </pattern>
         </defs>
 
-        <rect width="600" height="340" fill="url(#financeGrid)" />
+        <rect
+          width="600"
+          height="340"
+          fill="url(#financeGrid)"
+        />
 
         {/* Chart axes */}
         <line
@@ -302,11 +352,40 @@ function ExperienceVisual({ type }: ExperienceVisualProps) {
         />
 
         {/* Data points */}
-        <circle cx="135" cy="215" r="4" fill="#6d86e8" />
-        <circle cx="240" cy="175" r="4" fill="#6d86e8" />
-        <circle cx="340" cy="145" r="4" fill="#6d86e8" />
-        <circle cx="450" cy="105" r="4" fill="#6d86e8" />
-        <circle cx="530" cy="75" r="5" fill="#6d86e8" />
+        <circle
+          cx="135"
+          cy="215"
+          r="4"
+          fill="#6d86e8"
+        />
+
+        <circle
+          cx="240"
+          cy="175"
+          r="4"
+          fill="#6d86e8"
+        />
+
+        <circle
+          cx="340"
+          cy="145"
+          r="4"
+          fill="#6d86e8"
+        />
+
+        <circle
+          cx="450"
+          cy="105"
+          r="4"
+          fill="#6d86e8"
+        />
+
+        <circle
+          cx="530"
+          cy="75"
+          r="5"
+          fill="#6d86e8"
+        />
 
         {/* Reference line */}
         <line

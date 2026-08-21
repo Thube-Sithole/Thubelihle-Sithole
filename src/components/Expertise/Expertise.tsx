@@ -1,7 +1,10 @@
+import { useState } from "react";
 import styles from "./Expertise.module.css";
 import ExpertiseVisual from "./ExpertiseVisual";
 
 function Expertise() {
+  const [activeDiscipline, setActiveDiscipline] = useState<string | null>(null);
+
   return (
     <section className={styles.expertise}>
       <p className={styles.label}>EXPERTISE</p>
@@ -15,11 +18,19 @@ function Expertise() {
           </h2>
         </div>
 
-        <ExpertiseVisual />
+        <ExpertiseVisual activeDiscipline={activeDiscipline}
+         onActivate={setActiveDiscipline}
+         />
       </div>
 
       <div className={styles.grid}>
-        <article className={styles.item}>
+        <article
+          className={`${styles.item} ${
+            activeDiscipline === "medicine" ? styles.activeItem : ""
+          }`}
+          onMouseEnter={() => setActiveDiscipline("medicine")}
+          onMouseLeave={() => setActiveDiscipline(null)}
+        >
           <p className={styles.number}>01</p>
 
           <h3 className={styles.title}>Medicine</h3>
@@ -29,7 +40,13 @@ function Expertise() {
           </p>
         </article>
 
-        <article className={styles.item}>
+        <article
+          className={`${styles.item} ${
+            activeDiscipline === "engineering" ? styles.activeItem : ""
+          }`}
+          onMouseEnter={() => setActiveDiscipline("engineering")}
+          onMouseLeave={() => setActiveDiscipline(null)}
+        >
           <p className={styles.number}>02</p>
 
           <h3 className={styles.title}>Engineering</h3>
@@ -39,7 +56,13 @@ function Expertise() {
           </p>
         </article>
 
-        <article className={styles.item}>
+        <article
+          className={`${styles.item} ${
+            activeDiscipline === "intelligence" ? styles.activeItem : ""
+          }`}
+          onMouseEnter={() => setActiveDiscipline("intelligence")}
+          onMouseLeave={() => setActiveDiscipline(null)}
+        >
           <p className={styles.number}>03</p>
 
           <h3 className={styles.title}>Intelligence</h3>

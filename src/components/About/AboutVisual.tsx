@@ -8,8 +8,6 @@ function AboutVisual() {
         className={styles.svg}
         aria-hidden="true"
       >
-        {/* Grid */}
-
         <defs>
           <pattern
             id="about-grid"
@@ -20,11 +18,15 @@ function AboutVisual() {
             <path
               d="M25 0 L0 0 0 25"
               fill="none"
-              stroke="var(--border)"
+              stroke="#eeeeee"
               strokeWidth="0.7"
             />
           </pattern>
         </defs>
+
+        {/* ========================================
+            GRID
+            ======================================== */}
 
         <rect
           width="500"
@@ -32,10 +34,12 @@ function AboutVisual() {
           fill="url(#about-grid)"
         />
 
-        {/* Anatomical structure */}
+        {/* ========================================
+            ANATOMICAL SYSTEM
+            ======================================== */}
 
         <path
-          className={styles.anatomy}
+          className={`${styles.anatomy} ${styles.layer}`}
           d="
             M180 105
             C130 125 105 185 120 245
@@ -46,27 +50,27 @@ function AboutVisual() {
           "
         />
 
-        {/* Structural lines */}
-
         <path
-          className={styles.structure}
+          className={`${styles.structure} ${styles.layer}`}
           d="M145 190 C210 150 290 150 355 205"
         />
 
         <path
-          className={styles.structure}
+          className={`${styles.structure} ${styles.layer}`}
           d="M155 270 C220 235 290 250 350 300"
         />
 
         <path
-          className={styles.structure}
+          className={`${styles.structure} ${styles.layer}`}
           d="M210 125 C190 200 205 285 245 365"
         />
 
-        {/* Network */}
+        {/* ========================================
+            ENGINEERING NETWORK
+            ======================================== */}
 
         <line
-          className={styles.connection}
+          className={`${styles.connection} ${styles.layer}`}
           x1="165"
           y1="185"
           x2="250"
@@ -74,7 +78,7 @@ function AboutVisual() {
         />
 
         <line
-          className={styles.connection}
+          className={`${styles.connection} ${styles.layer}`}
           x1="250"
           y1="225"
           x2="330"
@@ -82,7 +86,7 @@ function AboutVisual() {
         />
 
         <line
-          className={styles.connection}
+          className={`${styles.connection} ${styles.layer}`}
           x1="250"
           y1="225"
           x2="285"
@@ -90,45 +94,47 @@ function AboutVisual() {
         />
 
         <line
-          className={styles.connection}
+          className={`${styles.connection} ${styles.layer}`}
           x1="285"
           y1="315"
           x2="345"
           y2="300"
         />
 
-        {/* Nodes */}
+        {/* ========================================
+            NODES
+            ======================================== */}
 
         <circle
-          className={styles.node}
+          className={`${styles.node} ${styles.layer}`}
           cx="165"
           cy="185"
           r="4"
         />
 
         <circle
-          className={`${styles.node} ${styles.active}`}
+          className={`${styles.node} ${styles.active} ${styles.layer}`}
           cx="250"
           cy="225"
           r="5"
         />
 
         <circle
-          className={styles.node}
+          className={`${styles.node} ${styles.layer}`}
           cx="330"
           cy="180"
           r="4"
         />
 
         <circle
-          className={styles.node}
+          className={`${styles.node} ${styles.layer}`}
           cx="285"
           cy="315"
           r="4"
         />
 
         <circle
-          className={styles.node}
+          className={`${styles.node} ${styles.layer}`}
           cx="345"
           cy="300"
           r="3"

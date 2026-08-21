@@ -25,7 +25,8 @@ function Hero() {
         </p>
 
         <a href="#projects" className={styles.button}>
-          Explore Projects →
+        <span>View Selected Work</span>
+        <span>→</span>
         </a>
 
         <p className={styles.system}>

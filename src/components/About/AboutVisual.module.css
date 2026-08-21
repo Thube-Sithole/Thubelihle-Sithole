@@ -1,15 +1,15 @@
 .visual {
   width: min(38vw, 520px);
+  max-width: 100%;
   aspect-ratio: 1;
-
   position: relative;
 }
 
 .svg {
   width: 100%;
   height: 100%;
+  display: block;
 }
-
 
 /* =========================================================
    ANATOMY
@@ -17,9 +17,9 @@
 
 .anatomy {
   fill: none;
-  stroke: var(--text-muted);
+  stroke: #cfcfcf;
   stroke-width: 1.2;
-  opacity: 0.45;
+  opacity: 0.7;
 }
 
 
@@ -29,7 +29,7 @@
 
 .structure {
   fill: none;
-  stroke: var(--border);
+  stroke: #dedede;
   stroke-width: 1;
 }
 
@@ -39,9 +39,9 @@
    ========================================================= */
 
 .connection {
-  stroke: var(--text-secondary);
+  stroke: #999999;
   stroke-width: 1;
-  opacity: 0.65;
+  opacity: 0.7;
 }
 
 
@@ -50,12 +50,11 @@
    ========================================================= */
 
 .node {
-  fill: var(--text-primary);
+  fill: #111111;
 }
 
 .active {
-  fill: var(--accent);
-
+  fill: #6f86d6;
   animation: pulse 3s ease-in-out infinite;
 }
 
@@ -85,6 +84,6 @@
 
 @media (max-width: 800px) {
   .visual {
-    width: min(75vw, 420px);
+    width: min(100%, 420px);
   }
 }

@@ -12,91 +12,65 @@ function Research() {
       </h2>
 
       <div className={styles.list}>
-
-        {/* 01 */}
         <article className={styles.researchItem}>
           <p className={styles.number}>01</p>
 
           <div className={styles.info}>
-            <h3 className={styles.title}>
-              Medical Imaging & AI
-            </h3>
+            <h3 className={styles.title}>Medical Imaging & AI</h3>
 
             <p className={styles.description}>
-              Exploring how machine learning can extract
-              clinically meaningful information from medical
-              imaging data.
+              Exploring how machine learning can extract clinically
+              meaningful information from medical imaging data.
             </p>
           </div>
 
-          <p className={styles.meta}>
-            Medical AI
-          </p>
+          <p className={styles.meta}>Medical AI</p>
         </article>
 
-
-        {/* 02 */}
         <article className={styles.researchItem}>
           <p className={styles.number}>02</p>
 
           <div className={styles.info}>
-            <h3 className={styles.title}>
-              Computational Anatomy
-            </h3>
+            <h3 className={styles.title}>Computational Anatomy</h3>
 
             <p className={styles.description}>
-              Investigating the relationship between anatomical
-              structure, imaging, geometry, and digital models.
+              Investigating the relationship between anatomical structure,
+              imaging, geometry, and digital models.
             </p>
           </div>
 
-          <p className={styles.meta}>
-            Anatomy
-          </p>
+          <p className={styles.meta}>Anatomy</p>
         </article>
 
-
-        {/* 03 */}
         <article className={styles.researchItem}>
           <p className={styles.number}>03</p>
 
           <div className={styles.info}>
-            <h3 className={styles.title}>
-              Intelligent Systems
-            </h3>
+            <h3 className={styles.title}>Intelligent Systems</h3>
 
             <p className={styles.description}>
-              Exploring how data, algorithms, and software can
-              be combined to build useful technical systems.
+              Exploring how data, algorithms, and software can be combined
+              to build useful technical systems.
             </p>
           </div>
 
-          <p className={styles.meta}>
-            AI / Systems
-          </p>
+          <p className={styles.meta}>AI / Systems</p>
         </article>
 
-
-        {/* 04 */}
         <article className={styles.researchItem}>
           <p className={styles.number}>04</p>
 
           <div className={styles.info}>
-            <h3 className={styles.title}>
-              Scientific Computing
-            </h3>
+            <h3 className={styles.title}>Scientific Computing</h3>
 
             <p className={styles.description}>
-              Applying computational thinking to problems
-              across medicine, engineering, and science.
+              Applying computational thinking to problems across medicine,
+              engineering, and science.
             </p>
           </div>
 
-          <p className={styles.meta}>
-            Computing
-          </p>
+          <p className={styles.meta}>Computing</p>
         </article>
-
       </div>
     </section>
   );
