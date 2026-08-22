@@ -2,7 +2,7 @@ import styles from "./Research.module.css";
 
 function Research() {
   return (
-    <section className={styles.research}>
+    <section className={styles.research} id="research">
       <p className={styles.label}>RESEARCH</p>
 
       <h2 className={styles.heading}>

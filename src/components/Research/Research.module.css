@@ -35,6 +35,8 @@
   font-weight: 400;
   line-height: 1.05;
   letter-spacing: -0.035em;
+
+  color: #111;
 }
 
 
@@ -53,17 +55,57 @@
    ========================================================= */
 
 .researchItem {
-  display: grid;
+  position: relative;
 
+  display: grid;
   grid-template-columns: 80px 1fr 360px;
 
   gap: 40px;
-
   align-items: center;
 
   padding: 34px 0;
 
   border-top: 1px solid #ddd;
+
+  cursor: default;
+
+  transition:
+    padding-left 0.35s ease,
+    background-color 0.35s ease;
+}
+
+
+/*
+   Bottom border for final item
+*/
+
+.researchItem:last-child {
+  border-bottom: 1px solid #ddd;
+}
+
+
+/* =========================================================
+   HOVER SIGNAL
+   ========================================================= */
+
+.researchItem::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: -1px;
+
+  width: 0;
+  height: 1px;
+
+  background: #111;
+
+  transition: width 0.45s ease;
+}
+
+.researchItem:hover::after {
+  width: 100%;
 }
 
 
@@ -78,6 +120,16 @@
   letter-spacing: 0.08em;
 
   color: #777;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.researchItem:hover .number {
+  color: #111;
+
+  transform: translateX(4px);
 }
 
 
@@ -93,6 +145,10 @@
 }
 
 
+/* =========================================================
+   TITLE
+   ========================================================= */
+
 .title {
   margin: 0;
 
@@ -102,8 +158,18 @@
   letter-spacing: -0.015em;
 
   color: #111;
+
+  transition: transform 0.35s ease;
 }
 
+.researchItem:hover .title {
+  transform: translateX(5px);
+}
+
+
+/* =========================================================
+   DESCRIPTION
+   ========================================================= */
 
 .description {
   max-width: 560px;
@@ -114,6 +180,12 @@
   line-height: 1.6;
 
   color: #666;
+
+  transition: color 0.3s ease;
+}
+
+.researchItem:hover .description {
+  color: #555;
 }
 
 
@@ -122,14 +194,28 @@
    ========================================================= */
 
 .meta {
+  position: relative;
+
   margin: 0;
 
-  font-size: 11px;
-  letter-spacing: 0.08em;
+  justify-self: end;
+
+  font-size: 10px;
+  letter-spacing: 0.12em;
 
   color: #999;
 
   text-transform: uppercase;
+
+  transition:
+    color 0.3s ease,
+    transform 0.35s ease;
+}
+
+.researchItem:hover .meta {
+  color: #111;
+
+  transform: translateX(-5px);
 }
 
 
@@ -165,6 +251,8 @@
 
   .meta {
     grid-column: 2;
+
+    justify-self: start;
   }
 }
 
@@ -190,5 +278,9 @@
 
   .description {
     font-size: 13px;
+  }
+
+  .meta {
+    font-size: 9px;
   }
 }

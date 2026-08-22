@@ -2,7 +2,7 @@ import styles from "./Contact.module.css";
 
 function Contact() {
   return (
-    <section className={styles.contact}>
+    <section className={styles.contact} id="contact">
       <p className={styles.label}>CONTACT</p>
 
       <h2 className={styles.heading}>

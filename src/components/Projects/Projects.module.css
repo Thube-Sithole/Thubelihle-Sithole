@@ -8,6 +8,7 @@
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.2em;
+
   color: #555;
 }
 
@@ -28,15 +29,19 @@
 
 .description {
   max-width: 620px;
+
   margin-top: 32px;
 
   font-size: 16px;
   line-height: 1.6;
+
   color: #666;
 }
 
 
-/* PROJECT LIST */
+/* =========================================================
+   PROJECT LIST
+   ========================================================= */
 
 .projectList {
   display: flex;
@@ -45,7 +50,9 @@
 
 .project {
   display: grid;
+
   grid-template-columns: 180px 1fr 42%;
+
   gap: 50px;
 
   padding: 32px 0;
@@ -58,15 +65,19 @@
 }
 
 
-/* META */
+/* =========================================================
+   META
+   ========================================================= */
 
 .meta {
   display: flex;
   flex-direction: column;
+
   gap: 12px;
 
   font-size: 10px;
   letter-spacing: 0.15em;
+
   color: #777;
 }
 
@@ -75,11 +86,14 @@
 }
 
 
-/* CONTENT */
+/* =========================================================
+   CONTENT
+   ========================================================= */
 
 .content {
   display: flex;
   flex-direction: column;
+
   justify-content: space-between;
 
   min-height: 280px;
@@ -90,6 +104,7 @@
 
   font-size: 26px;
   font-weight: 400;
+
   letter-spacing: -0.02em;
 }
 
@@ -100,12 +115,19 @@
 
   font-size: 14px;
   line-height: 1.7;
+
   color: #666;
 }
+
+
+/* =========================================================
+   TAGS
+   ========================================================= */
 
 .tags {
   display: flex;
   flex-wrap: wrap;
+
   gap: 8px;
 
   margin-top: 28px;
@@ -119,8 +141,14 @@
 
   font-size: 10px;
   letter-spacing: 0.05em;
+
   color: #666;
 }
+
+
+/* =========================================================
+   PROJECT LINK
+   ========================================================= */
 
 .link {
   width: fit-content;
@@ -128,6 +156,10 @@
   margin-top: 35px;
 
   font-size: 13px;
+
+  color: #111;
+
+  text-decoration: none;
 
   transition:
     transform 0.2s ease,
@@ -165,11 +197,19 @@
 
 .visualGrid {
   position: absolute;
+
   inset: 0;
 
   background-image:
-    linear-gradient(#eeeeee 1px, transparent 1px),
-    linear-gradient(90deg, #eeeeee 1px, transparent 1px);
+    linear-gradient(
+      #eeeeee 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      #eeeeee 1px,
+      transparent 1px
+    );
 
   background-size: 20px 20px;
 
@@ -182,11 +222,13 @@
 
 .project:hover .visual {
   border-color: #d4d4d4;
+
   transform: translateY(-3px);
 }
 
 .project:hover .visualGrid {
   transform: scale(1.025);
+
   opacity: 0.9;
 }
 
@@ -205,7 +247,10 @@
 }
 
 
-/* MEDICAL IMAGING VISUAL */
+/* =========================================================
+   PROJECT 01
+   MEDICAL IMAGING / AI
+   ========================================================= */
 
 .scan {
   position: absolute;
@@ -213,8 +258,8 @@
   top: 50%;
   left: 50%;
 
-  width: 150px;
-  height: 150px;
+  width: 170px;
+  height: 170px;
 
   transform: translate(-50%, -50%);
 
@@ -222,30 +267,107 @@
 }
 
 .project:hover .scan {
-  transform: translate(-50%, -50%) scale(1.06);
+  transform: translate(-50%, -50%) scale(1.05);
 }
 
-.scanCircle {
-  position: absolute;
-  inset: 15px;
 
-  border: 1px solid #ccc;
+/* =========================================================
+   SCAN FIELD
+   ========================================================= */
+
+.scanOuter {
+  position: absolute;
+
+  inset: 8px;
+
+  border: 1px solid #cfcfcf;
+
   border-radius: 50%;
 }
+
+.scanInner {
+  position: absolute;
+
+  inset: 30px;
+
+  border: 1px solid #e1e1e1;
+
+  border-radius: 50%;
+}
+
+
+/* =========================================================
+   SCAN AXES
+   ========================================================= */
+
+.scanAxisHorizontal {
+  position: absolute;
+
+  top: 50%;
+  left: 8px;
+
+  width: calc(100% - 16px);
+  height: 1px;
+
+  background: #e0e0e0;
+}
+
+.scanAxisVertical {
+  position: absolute;
+
+  top: 8px;
+  left: 50%;
+
+  width: 1px;
+  height: calc(100% - 16px);
+
+  background: #e0e0e0;
+}
+
+
+/* =========================================================
+   SCAN LINE
+   ========================================================= */
 
 .scanLine {
   position: absolute;
 
   top: 50%;
-  left: 0;
+  left: 8px;
 
-  width: 100%;
+  width: calc(100% - 16px);
   height: 1px;
 
-  background: #ccc;
+  background: #bfc8e8;
 
-  transform: rotate(-25deg);
+  transform: rotate(-28deg);
+
+  transform-origin: center;
+
+  opacity: 0.9;
+
+  animation: scanSweep 4s ease-in-out infinite;
 }
+
+@keyframes scanSweep {
+  0%,
+  100% {
+    transform: rotate(-28deg);
+
+    opacity: 0.35;
+  }
+
+  50% {
+    transform: rotate(28deg);
+
+    opacity: 0.9;
+  }
+}
+
+
+/* =========================================================
+   ANALYSIS POINT
+   ========================================================= */
 
 .scanPoint {
   position: absolute;
@@ -253,8 +375,8 @@
   top: 50%;
   left: 50%;
 
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 
   border-radius: 50%;
 
@@ -262,11 +384,78 @@
 
   transform: translate(-50%, -50%);
 
-  box-shadow: 0 0 0 5px rgba(113, 136, 232, 0.12);
+  z-index: 3;
+}
+
+.scanPulse {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 7px;
+  height: 7px;
+
+  border: 1px solid #7188e8;
+
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%);
+
+  animation: analysisPulse 3s ease-out infinite;
+}
+
+@keyframes analysisPulse {
+  0% {
+    width: 7px;
+    height: 7px;
+
+    opacity: 0.8;
+  }
+
+  70%,
+  100% {
+    width: 55px;
+    height: 55px;
+
+    opacity: 0;
+  }
 }
 
 
-/* ANATOMY VISUAL */
+/* =========================================================
+   TECHNICAL LABEL
+   ========================================================= */
+
+.scanLabel {
+  position: absolute;
+
+  top: 28px;
+  right: 28px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+
+  font-size: 8px;
+
+  letter-spacing: 0.16em;
+
+  color: #999;
+
+  text-align: right;
+}
+
+.scanLabel span:last-child {
+  color: #7188e8;
+}
+
+
+/* =========================================================
+   PROJECT 02
+   COMPUTATIONAL ANATOMY / BIOMECHANICS
+   ========================================================= */
 
 .anatomy {
   position: absolute;
@@ -295,6 +484,7 @@
   height: 80px;
 
   border: 1px solid #ccc;
+
   border-radius: 50%;
 
   transform: translateX(-50%);
@@ -306,134 +496,506 @@
 
 .anatomy div:nth-child(2) {
   top: 50px;
+
   width: 90px;
   height: 95px;
 }
 
 .anatomy div:nth-child(3) {
   top: 120px;
+
   width: 45px;
   height: 60px;
 }
 
+/* =========================================================
+   PROJECT 02
+   COMPUTATIONAL ANATOMY
+   ========================================================= */
 
-/* NETWORK VISUAL */
-
-.network {
+.meshVisual {
   position: absolute;
 
+  top: 50%;
+  left: 50%;
+
+  width: 210px;
+  height: 190px;
+
+  transform: translate(-50%, -50%);
+
+  transition: transform 0.6s ease;
+}
+
+.project:hover .meshVisual {
+  transform: translate(-50%, -50%) scale(1.04);
+}
+
+
+/* =========================================================
+   ANATOMICAL FORM
+   ========================================================= */
+
+.meshShape {
+  position: absolute;
+
+  top: 30px;
+  left: 55px;
+
+  width: 100px;
+  height: 125px;
+
+  border: 1px solid #bfc1c5;
+
+  border-radius:
+    48% 52% 45% 55%
+    / 42% 40% 60% 58%;
+
+  transform:
+    rotate(-8deg)
+    skewX(-3deg);
+}
+
+
+/* =========================================================
+   MESH LINES
+   ========================================================= */
+
+.meshLines {
+  position: absolute;
+
+  inset: 0;
+}
+
+.meshLines span {
+  position: absolute;
+
+  display: block;
+
+  height: 1px;
+
+  background: #d1d3d6;
+
+  transform-origin: center;
+}
+
+
+/* Horizontal / diagonal mesh structure */
+
+.meshLines span:nth-child(1) {
+  top: 55px;
+  left: 62px;
+
+  width: 88px;
+
+  transform: rotate(-8deg);
+}
+
+.meshLines span:nth-child(2) {
+  top: 78px;
+  left: 58px;
+
+  width: 96px;
+
+  transform: rotate(6deg);
+}
+
+.meshLines span:nth-child(3) {
+  top: 102px;
+  left: 57px;
+
+  width: 98px;
+
+  transform: rotate(-5deg);
+}
+
+.meshLines span:nth-child(4) {
+  top: 126px;
+  left: 60px;
+
+  width: 92px;
+
+  transform: rotate(7deg);
+}
+
+.meshLines span:nth-child(5) {
+  top: 78px;
+  left: 66px;
+
+  width: 85px;
+
+  transform: rotate(48deg);
+}
+
+.meshLines span:nth-child(6) {
+  top: 100px;
+  left: 62px;
+
+  width: 86px;
+
+  transform: rotate(-48deg);
+}
+
+
+/* =========================================================
+   MESH NODES
+   ========================================================= */
+
+.meshNodes {
+  position: absolute;
+
+  inset: 0;
+}
+
+.meshNodes i {
+  position: absolute;
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: #7188e8;
+}
+
+
+/* Node positions */
+
+.meshNodes i:nth-child(1) {
+  top: 51px;
+  left: 61px;
+}
+
+.meshNodes i:nth-child(2) {
+  top: 76px;
+  left: 105px;
+}
+
+.meshNodes i:nth-child(3) {
+  top: 99px;
+  left: 150px;
+}
+
+.meshNodes i:nth-child(4) {
+  top: 124px;
+  left: 105px;
+}
+
+.meshNodes i:nth-child(5) {
+  top: 148px;
+  left: 67px;
+}
+
+
+/* =========================================================
+   TECHNICAL LABEL
+   ========================================================= */
+
+.meshLabel {
+  position: absolute;
+
+  top: 26px;
+  right: 26px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+
+  font-size: 8px;
+
+  letter-spacing: 0.16em;
+
+  color: #999;
+
+  text-align: right;
+}
+
+.meshLabel span:last-child {
+  color: #7188e8;
+}
+/* =========================================================
+   MACHINE LEARNING / NETWORK VISUAL
+   ========================================================= */
+
+.networkVisual {
+  position: absolute;
   inset: 0;
 
   transition: transform 0.6s ease;
 }
 
-.project:hover .network {
-  transform: scale(1.04);
+.project:hover .networkVisual {
+  transform: scale(1.035);
 }
 
-.network span {
+
+/* NETWORK LAYERS */
+
+.networkLayer {
   position: absolute;
 
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  transform: translateY(-50%);
+}
+
+.layerInput {
+  top: 50%;
+  left: 25%;
+
   width: 8px;
-  height: 8px;
+  height: 110px;
+}
+
+.layerHidden {
+  top: 50%;
+  left: 50%;
+
+  width: 8px;
+  height: 150px;
+}
+
+.layerOutput {
+  top: 50%;
+  right: 25%;
+
+  width: 8px;
+  height: 80px;
+}
+
+
+/* NODES */
+
+.networkLayer i {
+  display: block;
+
+  width: 9px;
+  height: 9px;
 
   border-radius: 50%;
 
   background: #111;
+
+  box-shadow:
+    0 0 0 4px rgba(113, 136, 232, 0.08);
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.network span:nth-child(1) {
-  top: 28%;
-  left: 28%;
+
+/* NODE REACTION */
+
+.project:hover .networkLayer i {
+  background: #7188e8;
+
+  box-shadow:
+    0 0 0 5px rgba(113, 136, 232, 0.12);
 }
 
-.network span:nth-child(2) {
-  top: 45%;
-  left: 52%;
+.project:hover .layerInput i:nth-child(1) {
+  transform: translateX(3px);
 }
 
-.network span:nth-child(3) {
-  top: 65%;
-  left: 35%;
+.project:hover .layerHidden i:nth-child(2) {
+  transform: translateX(-3px);
 }
 
-.network span:nth-child(4) {
-  top: 38%;
-  left: 72%;
+.project:hover .layerOutput i:nth-child(1) {
+  transform: translateX(3px);
 }
 
-.network i {
+
+/* CONNECTIONS */
+
+.networkConnections {
+  position: absolute;
+  inset: 0;
+}
+
+.connection {
   position: absolute;
 
-  width: 100px;
   height: 1px;
 
-  background: #ccc;
+  background: #d2d2d2;
 
   transform-origin: left center;
+
+  transition:
+    background 0.35s ease,
+    opacity 0.35s ease;
 }
 
-.network i:nth-child(5) {
-  top: 31%;
-  left: 30%;
+.c1 {
+  top: 36%;
+  left: 27%;
 
-  transform: rotate(30deg);
+  width: 115px;
+
+  transform: rotate(18deg);
 }
 
-.network i:nth-child(6) {
-  top: 48%;
-  left: 53%;
+.c2 {
+  top: 50%;
+  left: 27%;
 
-  transform: rotate(-20deg);
+  width: 115px;
+
+  transform: rotate(-4deg);
 }
 
-.network i:nth-child(7) {
-  top: 67%;
-  left: 37%;
+.c3 {
+  top: 64%;
+  left: 27%;
 
-  transform: rotate(-35deg);
+  width: 115px;
+
+  transform: rotate(-22deg);
+}
+
+.c4 {
+  top: 40%;
+  left: 52%;
+
+  width: 105px;
+
+  transform: rotate(-15deg);
+}
+
+.c5 {
+  top: 51%;
+  left: 52%;
+
+  width: 105px;
+
+  transform: rotate(5deg);
+}
+
+.c6 {
+  top: 62%;
+  left: 52%;
+
+  width: 105px;
+
+  transform: rotate(20deg);
 }
 
 
-/* RESPONSIVE */
+/* CONNECTION REACTION */
 
-@media (max-width: 900px) {
-  .project {
-    grid-template-columns: 100px 1fr;
+.project:hover .connection {
+  background: #aeb9e8;
+}
+
+
+/* INFERENCE PULSE */
+
+.inferencePulse {
+  position: absolute;
+
+  top: 50%;
+  left: 27%;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #7188e8;
+
+  opacity: 0;
+
+  box-shadow:
+    0 0 0 5px rgba(113, 136, 232, 0.1);
+
+  transform: translate(-50%, -50%);
+}
+
+
+/*
+   The pulse travels through the network when
+   the project is hovered.
+*/
+
+.project:hover .inferencePulse {
+  opacity: 1;
+
+  animation: inferenceFlow 1.8s ease-in-out infinite;
+}
+
+@keyframes inferenceFlow {
+  0% {
+    left: 27%;
+    top: 50%;
+    opacity: 0;
   }
 
-  .visual {
-    grid-column: 2;
+  12% {
+    opacity: 1;
+  }
+
+  45% {
+    left: 52%;
+    top: 44%;
+    opacity: 1;
+  }
+
+  75% {
+    left: 75%;
+    top: 50%;
+    opacity: 1;
+  }
+
+  100% {
+    left: 75%;
+    top: 50%;
+    opacity: 0;
   }
 }
 
 
-@media (max-width: 700px) {
-  .projects {
-    padding: 110px 24px 130px;
-  }
+/* LABEL */
 
-  .introduction {
-    margin-bottom: 70px;
-  }
+.networkLabel {
+  position: absolute;
 
-  .project {
-    display: flex;
-    flex-direction: column;
+  top: 18px;
+  right: 18px;
 
-    gap: 25px;
-  }
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
 
-  .content {
-    min-height: auto;
-  }
+  font-size: 9px;
+  letter-spacing: 0.18em;
 
-  .visual {
-    min-height: 240px;
-  }
+  color: #888;
+}
 
-  .meta {
-    flex-direction: row;
-    justify-content: space-between;
-  }
+.networkLabel span:last-child {
+  color: #7188e8;
+}
+
+
+/* VISUAL CAPTION */
+
+.visual p {
+  position: absolute;
+
+  left: 18px;
+  bottom: 16px;
+
+  margin: 0;
+
+  font-size: 9px;
+  letter-spacing: 0.18em;
+
+  color: #888;
 }

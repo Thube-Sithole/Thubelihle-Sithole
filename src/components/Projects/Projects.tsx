@@ -22,7 +22,10 @@ function Projects() {
 
       <div className={styles.projectList}>
 
-        {/* PROJECT 01 */}
+        {/* =====================================================
+            PROJECT 01
+            ===================================================== */}
+
         <article className={styles.project}>
           <div className={styles.meta}>
             <span>01</span>
@@ -31,7 +34,9 @@ function Projects() {
 
           <div className={styles.content}>
             <div>
-              <h3 className={styles.title}>MedVision AI</h3>
+              <h3 className={styles.title}>
+                MedVision AI
+              </h3>
 
               <p className={styles.text}>
                 A surgical planning platform exploring how medical imaging,
@@ -42,6 +47,10 @@ function Projects() {
 
               <div className={styles.tags}>
                 <span>Python</span>
+                <span>PyTorch</span>
+                <span>Computer Vision</span>
+                <span>Machine Learning</span>
+                <span>DICOM</span>
                 <span>FastAPI</span>
                 <span>React</span>
                 <span>Medical Imaging</span>
@@ -62,9 +71,21 @@ function Projects() {
             <div className={styles.visualGrid}></div>
 
             <div className={styles.scan}>
-              <div className={styles.scanCircle}></div>
+              <div className={styles.scanOuter}></div>
+              <div className={styles.scanInner}></div>
+
+              <div className={styles.scanAxisHorizontal}></div>
+              <div className={styles.scanAxisVertical}></div>
+
               <div className={styles.scanLine}></div>
+
               <div className={styles.scanPoint}></div>
+              <div className={styles.scanPulse}></div>
+            </div>
+
+            <div className={styles.scanLabel}>
+              <span>CT / DICOM</span>
+              <span>ANALYSIS</span>
             </div>
 
             <p>MEDICAL IMAGING / AI</p>
@@ -72,7 +93,10 @@ function Projects() {
         </article>
 
 
-        {/* PROJECT 02 */}
+        {/* =====================================================
+            PROJECT 02
+            ===================================================== */}
+
         <article className={styles.project}>
           <div className={styles.meta}>
             <span>02</span>
@@ -86,9 +110,10 @@ function Projects() {
               </h3>
 
               <p className={styles.text}>
-                Exploring anatomy through imaging, geometry, segmentation,
-                and digital models to understand how biological structures
-                can be represented computationally.
+                Exploring anatomy through medical imaging, segmentation,
+                geometry, mesh processing, and computational models to
+                understand how biological structures can be represented
+                and analyzed computationally.
               </p>
 
               <div className={styles.tags}>
@@ -96,6 +121,10 @@ function Projects() {
                 <span>3D Slicer</span>
                 <span>DICOM</span>
                 <span>Segmentation</span>
+                <span>Mesh Processing</span>
+                <span>FEA</span>
+                <span>Numerical Methods</span>
+                <span>Biomechanics</span>
               </div>
             </div>
 
@@ -110,10 +139,29 @@ function Projects() {
           <div className={styles.visual}>
             <div className={styles.visualGrid}></div>
 
-            <div className={styles.anatomy}>
-              <div></div>
-              <div></div>
-              <div></div>
+            <div className={styles.meshVisual}>
+              <div className={styles.meshShape}></div>
+
+              <div className={styles.meshLines}>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+
+              <div className={styles.meshNodes}>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+              </div>
+            </div>
+
+            <div className={styles.meshLabel}>
+              <span>SEGMENTATION</span>
+              <span>GEOMETRY</span>
             </div>
 
             <p>ANATOMY / GEOMETRY</p>
@@ -121,7 +169,10 @@ function Projects() {
         </article>
 
 
-        {/* PROJECT 03 */}
+        {/* =====================================================
+            PROJECT 03
+            ===================================================== */}
+
         <article className={styles.project}>
           <div className={styles.meta}>
             <span>03</span>
@@ -159,15 +210,76 @@ function Projects() {
           <div className={styles.visual}>
             <div className={styles.visualGrid}></div>
 
-            <div className={styles.network}>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
+            <div className={styles.networkVisual}>
 
-              <i></i>
-              <i></i>
-              <i></i>
+              {/* NETWORK CONNECTIONS */}
+              <div className={styles.networkConnections}>
+                <span
+                  className={`${styles.connection} ${styles.c1}`}
+                ></span>
+
+                <span
+                  className={`${styles.connection} ${styles.c2}`}
+                ></span>
+
+                <span
+                  className={`${styles.connection} ${styles.c3}`}
+                ></span>
+
+                <span
+                  className={`${styles.connection} ${styles.c4}`}
+                ></span>
+
+                <span
+                  className={`${styles.connection} ${styles.c5}`}
+                ></span>
+
+                <span
+                  className={`${styles.connection} ${styles.c6}`}
+                ></span>
+              </div>
+
+
+              {/* INPUT LAYER */}
+              <div
+                className={`${styles.networkLayer} ${styles.layerInput}`}
+              >
+                <i></i>
+                <i></i>
+                <i></i>
+              </div>
+
+
+              {/* HIDDEN LAYER */}
+              <div
+                className={`${styles.networkLayer} ${styles.layerHidden}`}
+              >
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+              </div>
+
+
+              {/* OUTPUT LAYER */}
+              <div
+                className={`${styles.networkLayer} ${styles.layerOutput}`}
+              >
+                <i></i>
+                <i></i>
+              </div>
+
+
+              {/* INFERENCE SIGNAL */}
+              <div className={styles.inferencePulse}></div>
+
+            </div>
+
+
+            {/* NETWORK LABEL */}
+            <div className={styles.networkLabel}>
+              <span>MODEL</span>
+              <span>INFERENCE</span>
             </div>
 
             <p>DATA / ALGORITHMS</p>
