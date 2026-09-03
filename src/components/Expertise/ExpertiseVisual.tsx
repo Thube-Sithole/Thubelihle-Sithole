@@ -1,90 +1,85 @@
 import styles from "./ExpertiseVisual.module.css";
 
-type Discipline =
-  | "medicine"
-  | "engineering"
-  | "intelligence"
-  | null;
-
-interface ExpertiseVisualProps {
-  activeDiscipline: Discipline;
-  onActivate: (discipline: Discipline) => void;
-}
+type ExpertiseVisualProps = {
+  activeCertification: string | null;
+};
 
 function ExpertiseVisual({
-  activeDiscipline,
-  onActivate,
+  activeCertification,
 }: ExpertiseVisualProps) {
   return (
-    <div
-      className={`${styles.visual} ${
-        activeDiscipline
-          ? styles[`active-${activeDiscipline}`]
-          : ""
-      }`}
-      onMouseLeave={() => onActivate(null)}
-    >
-      {/* Grid */}
+    <div className={styles.visual}>
+      <div className={styles.grid}></div>
 
-      <div className={styles.grid} />
+      <div className={styles.system}>
 
-      {/* Connections */}
+        <div
+          className={`${styles.node} ${
+            activeCertification === "ai" ||
+            activeCertification === "ml"
+              ? styles.active
+              : ""
+          }`}
+        >
+          <span>AI</span>
+        </div>
 
-      <div className={styles.connectionOne} />
-      <div className={styles.connectionTwo} />
-      <div className={styles.connectionThree} />
+        <div
+          className={`${styles.node} ${
+            activeCertification === "rag"
+              ? styles.active
+              : ""
+          }`}
+        >
+          <span>RAG</span>
+        </div>
 
-      {/* Medicine */}
+        <div
+          className={`${styles.node} ${
+            activeCertification === "fullstack"
+              ? styles.active
+              : ""
+          }`}
+        >
+          <span>API</span>
+        </div>
 
-      <button
-        type="button"
-        className={`${styles.node} ${styles.medicine} ${
-          activeDiscipline === "medicine"
-            ? styles.activeNode
-            : ""
-        }`}
-        onMouseEnter={() => onActivate("medicine")}
-      >
-        MED
-      </button>
+        <div
+          className={`${styles.node} ${
+            activeCertification === "governance"
+              ? styles.active
+              : ""
+          }`}
+        >
+          <span>GOV</span>
+        </div>
 
-      {/* Engineering */}
+        <div
+          className={`${styles.node} ${
+            activeCertification === "devops"
+              ? styles.active
+              : ""
+          }`}
+        >
+          <span>OPS</span>
+        </div>
 
-      <button
-        type="button"
-        className={`${styles.node} ${styles.engineering} ${
-          activeDiscipline === "engineering"
-            ? styles.activeNode
-            : ""
-        }`}
-        onMouseEnter={() => onActivate("engineering")}
-      >
-        ENG
-      </button>
+        <div className={styles.core}>
+          <span>SYSTEM</span>
+        </div>
 
-      {/* Intelligence */}
+        <span className={`${styles.line} ${styles.lineOne}`} />
+        <span className={`${styles.line} ${styles.lineTwo}`} />
+        <span className={`${styles.line} ${styles.lineThree}`} />
+        <span className={`${styles.line} ${styles.lineFour}`} />
+        <span className={`${styles.line} ${styles.lineFive}`} />
 
-      <button
-        type="button"
-        className={`${styles.node} ${styles.intelligence} ${
-          activeDiscipline === "intelligence"
-            ? styles.activeNode
-            : ""
-        }`}
-        onMouseEnter={() => onActivate("intelligence")}
-      >
-        AI
-      </button>
-
-      {/* Central system */}
-
-      <div className={styles.core}>
-        <div className={styles.coreDot} />
       </div>
 
-      <p className={styles.coreLabel}>
-        ONE SYSTEM
-      </p>
+      <div className={styles.caption}>
+        <span>SOFTWARE</span>
+        <span>SYSTEMS</span>
+      </div>
     </div>
   );
 }

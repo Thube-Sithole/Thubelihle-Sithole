@@ -2,75 +2,109 @@ import { useState } from "react";
 import styles from "./Expertise.module.css";
 import ExpertiseVisual from "./ExpertiseVisual";
 
+type Certification = {
+  id: string;
+  name: string;
+  category: string;
+  skills: string;
+};
+
+const certifications: Certification[] = [
+  {
+    id: "ai",
+    name: "IBM AI Developer",
+    category: "AI APPLICATIONS",
+    skills: "Python · JavaScript · Artificial Intelligence · Generative AI",
+  },
+  {
+    id: "governance",
+    name: "Strategic AI Governance",
+    category: "GOVERNANCE",
+    skills: "Responsible AI · Risk · Compliance · Security",
+  },
+  {
+    id: "rag",
+    name: "IBM RAG & Agentic AI",
+    category: "AGENTIC SYSTEMS",
+    skills: "RAG · LangChain · Vector Stores · Agents",
+  },
+  {
+    id: "fullstack",
+    name: "IBM Full Stack Software Developer",
+    category: "FULL STACK",
+    skills: "React · APIs · Databases · Cloud · Web Applications",
+  },
+  {
+    id: "ml",
+    name: "IBM Machine Learning",
+    category: "MACHINE LEARNING",
+    skills: "Machine Learning · Model Development · Evaluation · Data",
+  },
+  {
+    id: "devops",
+    name: "IBM DevOps & Software Engineering",
+    category: "DEVOPS",
+    skills: "Git · CI/CD · Docker · Testing · Software Engineering",
+  },
+];
+
 function Expertise() {
-  const [activeDiscipline, setActiveDiscipline] = useState<string | null>(null);
+  const [activeCertification, setActiveCertification] =
+    useState<string | null>(null);
 
   return (
-    <section className={styles.expertise}>
+    <section className={styles.expertise} id="expertise">
       <p className={styles.label}>EXPERTISE</p>
 
       <div className={styles.introduction}>
         <div>
           <h2 className={styles.heading}>
-            Three disciplines.
+            Software engineering,
             <br />
-            One engineering approach.
+            applied to intelligent systems.
           </h2>
+
+          <p className={styles.description}>
+            A growing software engineering practice built across artificial
+            intelligence, machine learning, full-stack development, and
+            modern software systems.
+          </p>
         </div>
 
-        <ExpertiseVisual activeDiscipline={activeDiscipline}
-         onActivate={setActiveDiscipline}
-         />
+        <ExpertiseVisual activeCertification={activeCertification} />
       </div>
 
-      <div className={styles.grid}>
-        <article
-          className={`${styles.item} ${
-            activeDiscipline === "medicine" ? styles.activeItem : ""
-          }`}
-          onMouseEnter={() => setActiveDiscipline("medicine")}
-          onMouseLeave={() => setActiveDiscipline(null)}
-        >
-          <p className={styles.number}>01</p>
+      <div className={styles.list}>
+        {certifications.map((certification, index) => (
+          <article
+            key={certification.id}
+            className={`${styles.item} ${
+              activeCertification === certification.id
+                ? styles.activeItem
+                : ""
+            }`}
+            onMouseEnter={() =>
+              setActiveCertification(certification.id)
+            }
+            onMouseLeave={() => setActiveCertification(null)}
+          >
+            <p className={styles.number}>
+              {String(index + 1).padStart(2, "0")}
+            </p>
 
-          <h3 className={styles.title}>Medicine</h3>
+            <div className={styles.main}>
+              <h3 className={styles.title}>{certification.name}</h3>
 
-          <p className={styles.description}>
-            Anatomy · Medical Imaging · Clinical Workflows
-          </p>
-        </article>
+              <p className={styles.skills}>{certification.skills}</p>
+            </div>
 
-        <article
-          className={`${styles.item} ${
-            activeDiscipline === "engineering" ? styles.activeItem : ""
-          }`}
-          onMouseEnter={() => setActiveDiscipline("engineering")}
-          onMouseLeave={() => setActiveDiscipline(null)}
-        >
-          <p className={styles.number}>02</p>
+            <p className={styles.category}>
+              {certification.category}
+            </p>
 
-          <h3 className={styles.title}>Engineering</h3>
-
-          <p className={styles.description}>
-            Systems · CAD · Medical Devices · Software
-          </p>
-        </article>
-
-        <article
-          className={`${styles.item} ${
-            activeDiscipline === "intelligence" ? styles.activeItem : ""
-          }`}
-          onMouseEnter={() => setActiveDiscipline("intelligence")}
-          onMouseLeave={() => setActiveDiscipline(null)}
-        >
-          <p className={styles.number}>03</p>
-
-          <h3 className={styles.title}>Intelligence</h3>
-
-          <p className={styles.description}>
-            Artificial Intelligence · Machine Learning · Data · Algorithms
-          </p>
-        </article>
+            <span className={styles.arrow}>↗</span>
+          </article>
+        ))}
       </div>
     </section>
   );
