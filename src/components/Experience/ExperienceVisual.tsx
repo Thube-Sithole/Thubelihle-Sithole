@@ -1,3 +1,4 @@
+
 import "./ExperienceVisual.css";
 
 type ExperienceVisualProps = {
@@ -29,11 +30,7 @@ function ExperienceVisual({ type }: ExperienceVisualProps) {
             </pattern>
           </defs>
 
-          <rect
-            width="600"
-            height="340"
-            fill="url(#medicalGrid)"
-          />
+          <rect width="600" height="340" fill="url(#medicalGrid)" />
 
           {/* Skull */}
           <ellipse
@@ -97,12 +94,7 @@ function ExperienceVisual({ type }: ExperienceVisualProps) {
             strokeWidth="4"
           />
 
-          <circle
-            cx="342"
-            cy="105"
-            r="5"
-            fill="#6d86e8"
-          />
+          <circle cx="342" cy="105" r="5" fill="#6d86e8" />
 
           {/* Reference lines */}
           <line
@@ -179,11 +171,7 @@ function ExperienceVisual({ type }: ExperienceVisualProps) {
             </pattern>
           </defs>
 
-          <rect
-            width="600"
-            height="340"
-            fill="url(#miningGrid)"
-          />
+          <rect width="600" height="340" fill="url(#miningGrid)" />
 
           {/* Mountain / quarry */}
           <path
@@ -245,33 +233,10 @@ function ExperienceVisual({ type }: ExperienceVisualProps) {
           />
 
           {/* Material flow */}
-          <circle
-            cx="350"
-            cy="209"
-            r="4"
-            fill="#8b8b8b"
-          />
-
-          <circle
-            cx="390"
-            cy="192"
-            r="4"
-            fill="#8b8b8b"
-          />
-
-          <circle
-            cx="430"
-            cy="175"
-            r="4"
-            fill="#8b8b8b"
-          />
-
-          <circle
-            cx="470"
-            cy="158"
-            r="4"
-            fill="#8b8b8b"
-          />
+          <circle cx="350" cy="209" r="4" fill="#8b8b8b" />
+          <circle cx="390" cy="192" r="4" fill="#8b8b8b" />
+          <circle cx="430" cy="175" r="4" fill="#8b8b8b" />
+          <circle cx="470" cy="158" r="4" fill="#8b8b8b" />
 
           <text
             x="30"
@@ -292,7 +257,7 @@ function ExperienceVisual({ type }: ExperienceVisualProps) {
       <svg
         viewBox="0 0 600 340"
         role="img"
-        aria-label="Financial data and investment chart visual"
+        aria-label="Financial systems relationship model showing risk, protection, investment and financial decision-making"
       >
         <defs>
           <pattern
@@ -310,111 +275,115 @@ function ExperienceVisual({ type }: ExperienceVisualProps) {
           </pattern>
         </defs>
 
-        <rect
-          width="600"
-          height="340"
-          fill="url(#financeGrid)"
-        />
+        <rect width="600" height="340" fill="url(#financeGrid)" />
 
-        {/* Chart axes */}
-        <line
-          x1="70"
-          y1="265"
-          x2="530"
-          y2="265"
-          stroke="#c5c5c5"
-        />
-
-        <line
-          x1="70"
-          y1="65"
-          x2="70"
-          y2="265"
-          stroke="#c5c5c5"
-        />
-
-        {/* Chart */}
-        <polyline
-          points="
-            70,230
-            135,215
-            185,225
-            240,175
-            290,190
-            340,145
-            395,160
-            450,105
-            530,75
-          "
+        {/* SYSTEM CONNECTIONS */}
+        <g
           fill="none"
-          stroke="#6d86e8"
-          strokeWidth="3"
-        />
+          stroke="#c9c9c9"
+          strokeWidth="1.5"
+        >
+          <path d="M300 165 L155 85" />
+          <path d="M300 165 L445 85" />
+          <path d="M300 165 L155 250" />
+          <path d="M300 165 L445 250" />
+          <path d="M155 85 L155 250" strokeDasharray="4 5" />
+          <path d="M445 85 L445 250" strokeDasharray="4 5" />
+          <path d="M155 85 Q300 15 445 85" />
+          <path d="M155 250 Q300 315 445 250" />
+        </g>
 
-        {/* Data points */}
+        {/* CENTRAL DECISION SYSTEM */}
         <circle
-          cx="135"
-          cy="215"
-          r="4"
-          fill="#6d86e8"
-        />
-
-        <circle
-          cx="240"
-          cy="175"
-          r="4"
-          fill="#6d86e8"
-        />
-
-        <circle
-          cx="340"
-          cy="145"
-          r="4"
-          fill="#6d86e8"
+          cx="300"
+          cy="165"
+          r="48"
+          fill="#fff"
+          stroke="#bdbdbd"
+          strokeWidth="1.5"
         />
 
         <circle
-          cx="450"
-          cy="105"
-          r="4"
-          fill="#6d86e8"
+          cx="300"
+          cy="165"
+          r="35"
+          fill="none"
+          stroke="#e0e0e0"
         />
 
         <circle
-          cx="530"
-          cy="75"
+          cx="300"
+          cy="165"
           r="5"
           fill="#6d86e8"
         />
 
-        {/* Reference line */}
-        <line
-          x1="70"
-          y1="120"
-          x2="530"
-          y2="120"
-          stroke="#d0d0d0"
-          strokeDasharray="4 6"
-        />
-
         <text
-          x="82"
-          y="92"
+          x="300"
+          y="225"
+          textAnchor="middle"
           fontSize="9"
-          letterSpacing="2"
+          letterSpacing="1.5"
           fill="#777"
         >
-          PERFORMANCE
+          DECISION
         </text>
 
+        {/* FINANCIAL NODES */}
+        {[
+          { x: 155, y: 85 },
+          { x: 445, y: 85 },
+          { x: 155, y: 250 },
+          { x: 445, y: 250 },
+        ].map((node, index) => (
+          <g key={index}>
+            <circle
+              cx={node.x}
+              cy={node.y}
+              r="25"
+              fill="#fff"
+              stroke="#c9c9c9"
+              strokeWidth="1.5"
+            />
+
+            <circle
+              cx={node.x}
+              cy={node.y}
+              r="5"
+              fill="#6d86e8"
+            />
+          </g>
+        ))}
+
+        {/* NODE LABELS */}
+        <g
+          fontSize="9"
+          letterSpacing="1.5"
+          fill="#777"
+          textAnchor="middle"
+        >
+          <text x="155" y="43">PROTECTION</text>
+          <text x="445" y="43">INVESTMENT</text>
+          <text x="155" y="295">RISK</text>
+          <text x="445" y="295">FINANCIAL NEEDS</text>
+        </g>
+
+        {/* SYSTEM MARKERS */}
+        <g fill="#b8b8b8">
+          <circle cx="225" cy="125" r="2.5" />
+          <circle cx="375" cy="125" r="2.5" />
+          <circle cx="225" cy="207" r="2.5" />
+          <circle cx="375" cy="207" r="2.5" />
+        </g>
+
         <text
-          x="30"
-          y="310"
+          x="28"
+          y="325"
           fontSize="9"
           letterSpacing="2"
           fill="#777"
         >
-          FINANCIAL SYSTEMS / INVESTMENT
+          FINANCIAL SYSTEMS / RISK / DECISION-MAKING
         </text>
       </svg>
     </div>

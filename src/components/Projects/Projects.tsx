@@ -1,4 +1,189 @@
+
 import styles from "./Projects.module.css";
+
+type Project = {
+  number: string;
+  category: string;
+  title: string;
+  description: string;
+  tags: string[];
+  href?: string;
+  linkLabel?: string;
+  status?: string;
+  visual: "medvision" | "research" | "insight" | "edgelink";
+};
+
+const projects: Project[] = [
+  {
+    number: "01",
+    category: "MEDICAL AI",
+    title: "MedVision AI",
+    description:
+      "A cloud-based medical imaging and surgical planning platform designed to transform radiological data into clinically useful insights. The system brings together DICOM workflows, 3D models and structured surgical planning.",
+    tags: [
+      "Python",
+      "FastAPI",
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "SQLAlchemy",
+      "DICOM",
+      "Medical Imaging",
+    ],
+    href: "https://github.com/Thube-Sithole/MedVision-AI",
+    linkLabel: "View Project",
+    visual: "medvision",
+  },
+  {
+    number: "02",
+    category: "AI RESEARCH SYSTEMS",
+    title: "Research Intelligence Platform",
+    description:
+      "A modular AI research system designed to investigate complex questions through evidence retrieval, source analysis, critical evaluation and synthesis. Specialist research modules support different technical and scientific domains.",
+    tags: [
+      "Python",
+      "LangGraph",
+      "LangChain",
+      "LLM Orchestration",
+      "RAG",
+      "Evidence Retrieval",
+      "AI Agents",
+    ],
+    status: "IN DEVELOPMENT",
+    visual: "research",
+  },
+  {
+    number: "03",
+    category: "SYSTEMIC RISK INTELLIGENCE",
+    title: "InSight",
+    description:
+      "A research-driven platform concept exploring how interconnected systems behave under uncertainty. Its proposed architecture combines quantitative risk modelling, artificial intelligence, systems thinking, systems engineering and complexity science.",
+    tags: [
+      "Python",
+      "Systems Modelling",
+      "Risk Analytics",
+      "Graph Theory",
+      "Simulation",
+      "Artificial Intelligence",
+      "Complexity Science",
+    ],
+    status: "RESEARCH & DEVELOPMENT",
+    visual: "insight",
+  },
+  {
+    number: "04",
+    category: "INDUSTRIAL IOT",
+    title: "EdgeLink",
+    description:
+      "An industrial IoT prototype demonstrating communication between simulated equipment, MQTT messaging infrastructure and a FastAPI backend. The initial pipeline supports telemetry publishing, ingestion and retrieval.",
+    tags: [
+      "Python",
+      "FastAPI",
+      "MQTT",
+      "Mosquitto",
+      "Paho-MQTT",
+      "Docker",
+      "Pydantic",
+    ],
+    href: "https://github.com/Thube-Sithole/EdgeLink",
+    linkLabel: "View Project",
+    visual: "edgelink",
+  },
+];
+
+function ProjectVisual({ type }: { type: Project["visual"] }) {
+  return (
+    <div className={styles.visual} aria-hidden="true">
+      <div className={styles.visualGrid} />
+
+      {type === "medvision" && (
+        <div className={styles.scan}>
+          <div className={styles.scanOuter} />
+          <div className={styles.scanInner} />
+          <div className={styles.scanAxisHorizontal} />
+          <div className={styles.scanAxisVertical} />
+          <div className={styles.scanLine} />
+          <div className={styles.scanPoint} />
+          <div className={styles.scanPulse} />
+        </div>
+      )}
+
+      {type === "research" && (
+        <div className={styles.networkVisual}>
+          <div className={styles.networkConnections}>
+            <span className={`${styles.connection} ${styles.c1}`} />
+            <span className={`${styles.connection} ${styles.c2}`} />
+            <span className={`${styles.connection} ${styles.c3}`} />
+            <span className={`${styles.connection} ${styles.c4}`} />
+            <span className={`${styles.connection} ${styles.c5}`} />
+            <span className={`${styles.connection} ${styles.c6}`} />
+          </div>
+
+          <div className={`${styles.networkLayer} ${styles.layerInput}`}>
+            <i /><i /><i />
+          </div>
+          <div className={`${styles.networkLayer} ${styles.layerHidden}`}>
+            <i /><i /><i /><i />
+          </div>
+          <div className={`${styles.networkLayer} ${styles.layerOutput}`}>
+            <i /><i />
+          </div>
+          <div className={styles.inferencePulse} />
+        </div>
+      )}
+
+      {type === "insight" && (
+        <div className={styles.meshVisual}>
+          <div className={styles.meshShape} />
+          <div className={styles.meshLines}>
+            <span /><span /><span />
+            <span /><span /><span />
+          </div>
+          <div className={styles.meshNodes}>
+            <i /><i /><i /><i /><i />
+          </div>
+        </div>
+      )}
+
+      {type === "edgelink" && (
+        <div className={styles.edgePipeline}>
+          <div className={styles.edgeNode}>
+            <i />
+            <span>EQUIPMENT</span>
+            <small>SENSOR DATA</small>
+          </div>
+
+          <div className={styles.edgeConnection}>
+            <span />
+          </div>
+
+          <div className={styles.edgeNode}>
+            <i />
+            <span>MQTT</span>
+            <small>BROKER</small>
+          </div>
+
+          <div className={styles.edgeConnection}>
+            <span />
+          </div>
+
+          <div className={styles.edgeNode}>
+            <i />
+            <span>API</span>
+            <small>TELEMETRY</small>
+          </div>
+        </div>
+      )}
+
+      <div className={styles.visualLabel}>
+        {type === "medvision" && "DICOM / MEDICAL IMAGING"}
+        {type === "research" && "RETRIEVAL / ANALYSIS / SYNTHESIS"}
+        {type === "insight" && "SYSTEMS / RISK / COMPLEXITY"}
+        {type === "edgelink" && "INDUSTRIAL DATA / COMMUNICATION"}
+      </div>
+    </div>
+  );
+}
 
 function Projects() {
   return (
@@ -15,277 +200,51 @@ function Projects() {
 
           <p className={styles.description}>
             Selected work across medical imaging, artificial intelligence,
-            software engineering, and computational systems.
+            software engineering and computational systems.
           </p>
         </div>
       </div>
 
       <div className={styles.projectList}>
-
-        {/* =====================================================
-            PROJECT 01
-            ===================================================== */}
-
-        <article className={styles.project}>
-          <div className={styles.meta}>
-            <span>01</span>
-            <span>MEDICAL AI</span>
-          </div>
-
-          <div className={styles.content}>
-            <div>
-              <h3 className={styles.title}>
-                MedVision AI
-              </h3>
-
-              <p className={styles.text}>
-                A surgical planning platform exploring how medical imaging,
-                artificial intelligence, and software systems can work
-                together to transform radiological data into clinically
-                useful insights.
-              </p>
-
-              <div className={styles.tags}>
-                <span>Python</span>
-                <span>PyTorch</span>
-                <span>Computer Vision</span>
-                <span>Machine Learning</span>
-                <span>DICOM</span>
-                <span>FastAPI</span>
-                <span>React</span>
-                <span>Medical Imaging</span>
-              </div>
+        {projects.map((project) => (
+          <article className={styles.project} key={project.number}>
+            <div className={styles.meta}>
+              <span>{project.number}</span>
+              <span>{project.category}</span>
             </div>
 
-            <a
-              href="https://github.com/Thube-Sithole/MedVision-AI"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.link}
-            >
-              View Project <span>↗</span>
-            </a>
-          </div>
+            <div className={styles.content}>
+              <div>
+                <h3 className={styles.title}>{project.title}</h3>
 
-          <div className={styles.visual}>
-            <div className={styles.visualGrid}></div>
+                <p className={styles.text}>{project.description}</p>
 
-            <div className={styles.scan}>
-              <div className={styles.scanOuter}></div>
-              <div className={styles.scanInner}></div>
-
-              <div className={styles.scanAxisHorizontal}></div>
-              <div className={styles.scanAxisVertical}></div>
-
-              <div className={styles.scanLine}></div>
-
-              <div className={styles.scanPoint}></div>
-              <div className={styles.scanPulse}></div>
-            </div>
-
-            <div className={styles.scanLabel}>
-              <span>CT / DICOM</span>
-              <span>ANALYSIS</span>
-            </div>
-
-            <p>MEDICAL IMAGING / AI</p>
-          </div>
-        </article>
-
-
-        {/* =====================================================
-            PROJECT 02
-            ===================================================== */}
-
-        <article className={styles.project}>
-          <div className={styles.meta}>
-            <span>02</span>
-            <span>COMPUTATIONAL SYSTEMS</span>
-          </div>
-
-          <div className={styles.content}>
-            <div>
-              <h3 className={styles.title}>
-                Computational Anatomy
-              </h3>
-
-              <p className={styles.text}>
-                Exploring anatomy through medical imaging, segmentation,
-                geometry, mesh processing, and computational models to
-                understand how biological structures can be represented
-                and analyzed computationally.
-              </p>
-
-              <div className={styles.tags}>
-                <span>Python</span>
-                <span>3D Slicer</span>
-                <span>DICOM</span>
-                <span>Segmentation</span>
-                <span>Mesh Processing</span>
-                <span>FEA</span>
-                <span>Numerical Methods</span>
-                <span>Biomechanics</span>
-              </div>
-            </div>
-
-            <a
-              href="#"
-              className={styles.link}
-            >
-              Explore <span>↗</span>
-            </a>
-          </div>
-
-          <div className={styles.visual}>
-            <div className={styles.visualGrid}></div>
-
-            <div className={styles.meshVisual}>
-              <div className={styles.meshShape}></div>
-
-              <div className={styles.meshLines}>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
+                <div className={styles.tags}>
+                  {project.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
               </div>
 
-              <div className={styles.meshNodes}>
-                <i></i>
-                <i></i>
-                <i></i>
-                <i></i>
-              </div>
+              {project.href ? (
+                <a
+                  href={project.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.link}
+                >
+                  {project.linkLabel} <span>↗</span>
+                </a>
+              ) : (
+                <span className={styles.link}>
+                  {project.status}
+                </span>
+              )}
             </div>
 
-            <div className={styles.meshLabel}>
-              <span>SEGMENTATION</span>
-              <span>GEOMETRY</span>
-            </div>
-
-            <p>ANATOMY / GEOMETRY</p>
-          </div>
-        </article>
-
-
-        {/* =====================================================
-            PROJECT 03
-            ===================================================== */}
-
-        <article className={styles.project}>
-          <div className={styles.meta}>
-            <span>03</span>
-            <span>INTELLIGENT SYSTEMS</span>
-          </div>
-
-          <div className={styles.content}>
-            <div>
-              <h3 className={styles.title}>
-                Machine Learning Systems
-              </h3>
-
-              <p className={styles.text}>
-                Experiments and implementations exploring machine learning,
-                computer vision, data pipelines, and the engineering required
-                to turn models into usable systems.
-              </p>
-
-              <div className={styles.tags}>
-                <span>Python</span>
-                <span>PyTorch</span>
-                <span>Computer Vision</span>
-                <span>Machine Learning</span>
-              </div>
-            </div>
-
-            <a
-              href="#"
-              className={styles.link}
-            >
-              Explore <span>↗</span>
-            </a>
-          </div>
-
-          <div className={styles.visual}>
-            <div className={styles.visualGrid}></div>
-
-            <div className={styles.networkVisual}>
-
-              {/* NETWORK CONNECTIONS */}
-              <div className={styles.networkConnections}>
-                <span
-                  className={`${styles.connection} ${styles.c1}`}
-                ></span>
-
-                <span
-                  className={`${styles.connection} ${styles.c2}`}
-                ></span>
-
-                <span
-                  className={`${styles.connection} ${styles.c3}`}
-                ></span>
-
-                <span
-                  className={`${styles.connection} ${styles.c4}`}
-                ></span>
-
-                <span
-                  className={`${styles.connection} ${styles.c5}`}
-                ></span>
-
-                <span
-                  className={`${styles.connection} ${styles.c6}`}
-                ></span>
-              </div>
-
-
-              {/* INPUT LAYER */}
-              <div
-                className={`${styles.networkLayer} ${styles.layerInput}`}
-              >
-                <i></i>
-                <i></i>
-                <i></i>
-              </div>
-
-
-              {/* HIDDEN LAYER */}
-              <div
-                className={`${styles.networkLayer} ${styles.layerHidden}`}
-              >
-                <i></i>
-                <i></i>
-                <i></i>
-                <i></i>
-              </div>
-
-
-              {/* OUTPUT LAYER */}
-              <div
-                className={`${styles.networkLayer} ${styles.layerOutput}`}
-              >
-                <i></i>
-                <i></i>
-              </div>
-
-
-              {/* INFERENCE SIGNAL */}
-              <div className={styles.inferencePulse}></div>
-
-            </div>
-
-
-            {/* NETWORK LABEL */}
-            <div className={styles.networkLabel}>
-              <span>MODEL</span>
-              <span>INFERENCE</span>
-            </div>
-
-            <p>DATA / ALGORITHMS</p>
-          </div>
-        </article>
-
+            <ProjectVisual type={project.visual} />
+          </article>
+        ))}
       </div>
     </section>
   );

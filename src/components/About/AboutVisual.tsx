@@ -1,144 +1,163 @@
+
 import styles from "./AboutVisual.module.css";
 
 function AboutVisual() {
   return (
     <div className={styles.visual}>
       <svg
-        viewBox="0 0 500 500"
+        viewBox="0 0 600 600"
         className={styles.svg}
-        aria-hidden="true"
+        role="img"
+        aria-label="Systems model connecting medicine, engineering, computation and scientific thinking"
       >
         <defs>
           <pattern
-            id="about-grid"
-            width="25"
-            height="25"
+            id="aboutGrid"
+            width="24"
+            height="24"
             patternUnits="userSpaceOnUse"
           >
             <path
-              d="M25 0 L0 0 0 25"
+              d="M24 0 L0 0 0 24"
               fill="none"
               stroke="#eeeeee"
-              strokeWidth="0.7"
+              strokeWidth="0.8"
             />
           </pattern>
         </defs>
 
-        {/* ========================================
-            GRID
-            ======================================== */}
+        <rect width="600" height="600" fill="url(#aboutGrid)" />
 
-        <rect
-          width="500"
-          height="500"
-          fill="url(#about-grid)"
-        />
-
-        {/* ========================================
-            ANATOMICAL SYSTEM
-            ======================================== */}
-
-        <path
-          className={`${styles.anatomy} ${styles.layer}`}
-          d="
-            M180 105
-            C130 125 105 185 120 245
-            C130 300 165 345 220 370
-            C275 395 340 380 370 330
-            C400 280 390 220 370 175
-            C345 120 235 80 180 105
-          "
-        />
-
-        <path
-          className={`${styles.structure} ${styles.layer}`}
-          d="M145 190 C210 150 290 150 355 205"
-        />
-
-        <path
-          className={`${styles.structure} ${styles.layer}`}
-          d="M155 270 C220 235 290 250 350 300"
-        />
-
-        <path
-          className={`${styles.structure} ${styles.layer}`}
-          d="M210 125 C190 200 205 285 245 365"
-        />
-
-        {/* ========================================
-            ENGINEERING NETWORK
-            ======================================== */}
-
-        <line
-          className={`${styles.connection} ${styles.layer}`}
-          x1="165"
-          y1="185"
-          x2="250"
-          y2="225"
-        />
-
-        <line
-          className={`${styles.connection} ${styles.layer}`}
-          x1="250"
-          y1="225"
-          x2="330"
-          y2="180"
-        />
-
-        <line
-          className={`${styles.connection} ${styles.layer}`}
-          x1="250"
-          y1="225"
-          x2="285"
-          y2="315"
-        />
-
-        <line
-          className={`${styles.connection} ${styles.layer}`}
-          x1="285"
-          y1="315"
-          x2="345"
-          y2="300"
-        />
-
-        {/* ========================================
-            NODES
-            ======================================== */}
+        {/* SYSTEM BOUNDARIES */}
 
         <circle
-          className={`${styles.node} ${styles.layer}`}
-          cx="165"
-          cy="185"
-          r="4"
+          cx="300"
+          cy="290"
+          r="180"
+          fill="none"
+          stroke="#c9cdd1"
+          strokeWidth="1.3"
         />
 
         <circle
-          className={`${styles.node} ${styles.active} ${styles.layer}`}
-          cx="250"
-          cy="225"
+          cx="300"
+          cy="290"
+          r="145"
+          fill="none"
+          stroke="#e1e1e1"
+          strokeWidth="1"
+          strokeDasharray="3 6"
+        />
+
+        {/* DOMAIN CONNECTIONS */}
+
+        <g
+          fill="none"
+          stroke="#bfc3c8"
+          strokeWidth="1.4"
+        >
+          <path d="M300 290 L175 185" />
+          <path d="M300 290 L425 185" />
+          <path d="M300 290 L175 395" />
+          <path d="M300 290 L425 395" />
+
+          <path d="M175 185 Q300 105 425 185" />
+          <path d="M175 395 Q300 475 425 395" />
+        </g>
+
+        {/* CENTRAL SYSTEM */}
+
+        <circle
+          cx="300"
+          cy="290"
+          r="65"
+          fill="#ffffff"
+          stroke="#bfc3c8"
+          strokeWidth="1.5"
+        />
+
+        <circle
+          cx="300"
+          cy="290"
+          r="49"
+          fill="none"
+          stroke="#e1e1e1"
+          strokeWidth="1"
+        />
+
+        <circle
+          cx="300"
+          cy="290"
           r="5"
+          fill="#6d86e8"
         />
 
-        <circle
-          className={`${styles.node} ${styles.layer}`}
-          cx="330"
-          cy="180"
-          r="4"
-        />
+        <text
+          x="300"
+          y="370"
+          textAnchor="middle"
+          fill="#777777"
+          fontSize="10"
+          letterSpacing="2"
+        >
+          SYSTEMS
+        </text>
 
-        <circle
-          className={`${styles.node} ${styles.layer}`}
-          cx="285"
-          cy="315"
-          r="4"
-        />
+        {/* DOMAIN NODES */}
 
-        <circle
-          className={`${styles.node} ${styles.layer}`}
-          cx="345"
-          cy="300"
-          r="3"
-        />
+        <g
+          fill="#ffffff"
+          stroke="#c9cdd1"
+          strokeWidth="1.5"
+        >
+          <circle cx="175" cy="185" r="25" />
+          <circle cx="425" cy="185" r="25" />
+          <circle cx="175" cy="395" r="25" />
+          <circle cx="425" cy="395" r="25" />
+        </g>
+
+        {/* DOMAIN POINTS */}
+
+        <g fill="#6d86e8">
+          <circle cx="175" cy="185" r="4" />
+          <circle cx="425" cy="185" r="4" />
+          <circle cx="175" cy="395" r="4" />
+          <circle cx="425" cy="395" r="4" />
+        </g>
+
+        {/* DOMAIN LABELS */}
+
+        <g
+          fill="#777777"
+          fontSize="10"
+          fontWeight="500"
+          letterSpacing="2"
+          textAnchor="middle"
+        >
+          <text x="175" y="135">MEDICINE</text>
+          <text x="425" y="135">ENGINEERING</text>
+          <text x="175" y="455">SCIENCE</text>
+          <text x="425" y="455">COMPUTATION</text>
+        </g>
+
+        {/* REFERENCE MARKERS */}
+
+        <g fill="#c9cdd1">
+          <circle cx="300" cy="85" r="2" />
+          <circle cx="300" cy="495" r="2" />
+          <circle cx="85" cy="290" r="2" />
+          <circle cx="515" cy="290" r="2" />
+        </g>
+
+        <text
+          x="30"
+          y="560"
+          fill="#999999"
+          fontSize="9"
+          letterSpacing="2"
+        >
+          UNDERSTANDING / RELATIONSHIPS / SYSTEMS
+        </text>
       </svg>
     </div>
   );

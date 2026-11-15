@@ -1,89 +1,100 @@
+
 .visual {
-  width: min(38vw, 520px);
-  max-width: 100%;
+  width: 100%;
+  max-width: 620px;
   aspect-ratio: 1;
-  position: relative;
 }
 
 .svg {
-  width: 100%;
-  height: 100%;
   display: block;
+  width: 100%;
+  height: auto;
 }
 
-/* =========================================================
-   ANATOMY
-   ========================================================= */
+/* SYSTEM BOUNDARIES */
 
-.anatomy {
+.boundary {
   fill: none;
-  stroke: #cfcfcf;
-  stroke-width: 1.2;
-  opacity: 0.7;
+  stroke: #c9cdd1;
+  stroke-width: 1.3;
 }
 
-
-/* =========================================================
-   STRUCTURE
-   ========================================================= */
-
-.structure {
+.innerBoundary {
   fill: none;
-  stroke: #dedede;
+  stroke: #e1e1e1;
+  stroke-width: 1;
+  stroke-dasharray: 3 6;
+}
+
+/* CONNECTIONS */
+
+.connections {
+  fill: none;
+  stroke: #bfc3c8;
+  stroke-width: 1.4;
+}
+
+.connections path {
+  transition: stroke 0.3s ease;
+}
+
+.visual:hover .connections {
+  stroke: #a9b7df;
+}
+
+/* CENTRAL MODEL */
+
+.centralOuter {
+  fill: #fff;
+  stroke: #bfc3c8;
+  stroke-width: 1.5;
+}
+
+.centralInner {
+  fill: none;
+  stroke: #e1e1e1;
   stroke-width: 1;
 }
 
-
-/* =========================================================
-   CONNECTIONS
-   ========================================================= */
-
-.connection {
-  stroke: #999999;
-  stroke-width: 1;
-  opacity: 0.7;
+.activeNode {
+  fill: #6d86e8;
 }
 
+/* DOMAIN NODES */
 
-/* =========================================================
-   NODES
-   ========================================================= */
-
-.node {
-  fill: #111111;
+.domainNodes circle {
+  fill: #fff;
+  stroke: #c9cdd1;
+  stroke-width: 1.5;
 }
 
-.active {
-  fill: #6f86d6;
-  animation: pulse 3s ease-in-out infinite;
+.domainPoints circle {
+  fill: #6d86e8;
 }
 
+/* LABELS */
 
-/* =========================================================
-   MOTION
-   ========================================================= */
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 0.45;
-    transform: scale(1);
-    transform-origin: 250px 225px;
-  }
-
-  50% {
-    opacity: 1;
-    transform: scale(1.35);
-  }
+.labels {
+  fill: #777;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2px;
 }
 
+.centralLabel {
+  fill: #777;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
 
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
+.footer {
+  fill: #999;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
 
-@media (max-width: 800px) {
-  .visual {
-    width: min(100%, 420px);
-  }
+/* REFERENCE MARKERS */
+
+.markers {
+  fill: #c9cdd1;
 }

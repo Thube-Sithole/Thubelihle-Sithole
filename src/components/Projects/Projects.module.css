@@ -999,3 +999,131 @@
 
   color: #888;
 }
+
+/* =========================================================
+   SHARED PROJECT VISUAL LABEL
+   ========================================================= */
+
+.visualLabel {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  z-index: 2;
+
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: #888;
+}
+
+/* =========================================================
+   EDGE LINK — INDUSTRIAL COMMUNICATION PIPELINE
+   ========================================================= */
+
+.edgePipeline {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+  padding: 24px;
+}
+
+.edgeNode {
+  position: relative;
+  z-index: 1;
+
+  width: 105px;
+  height: 105px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #d9d9d9;
+}
+
+.edgeNode i {
+  width: 9px;
+  height: 9px;
+
+  border-radius: 50%;
+  background: #7188e8;
+
+  box-shadow: 0 0 0 5px rgba(113, 136, 232, 0.1);
+}
+
+.edgeNode span {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #222;
+}
+
+.edgeNode small {
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  color: #999;
+}
+
+.edgeConnection {
+  position: relative;
+  flex: 1;
+  max-width: 55px;
+  height: 1px;
+  background: #c9c9c9;
+}
+
+.edgeConnection span {
+  position: absolute;
+  top: 50%;
+  left: 0;
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+  background: #7188e8;
+
+  transform: translateY(-50%);
+
+  animation: edgeFlow 2s ease-in-out infinite;
+}
+
+.edgeConnection:nth-of-type(2) span {
+  animation-delay: 1s;
+}
+
+@keyframes edgeFlow {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .edgeConnection span {
+    animation: none;
+  }
+}

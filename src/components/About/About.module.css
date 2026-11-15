@@ -1,6 +1,6 @@
+
 .about {
   min-height: 100vh;
-
   padding: 140px 6vw;
 
   display: grid;
@@ -12,69 +12,55 @@
   box-sizing: border-box;
 }
 
-
-/* =========================================================
-   CONTENT
-   ========================================================= */
+/* CONTENT */
 
 .content {
   max-width: 850px;
 }
 
-
-/* =========================================================
-   LABEL
-   ========================================================= */
+/* LABEL */
 
 .label {
-  margin-bottom: 32px;
+  margin: 0 0 32px;
 
   font-size: 10px;
+  font-weight: 500;
   letter-spacing: 0.25em;
   text-transform: uppercase;
 
-  color: #777777;
+  color: #777;
 }
 
-
-/* =========================================================
-   TITLE
-   ========================================================= */
+/* TITLE */
 
 .title {
-  max-width: 900px;
+  max-width: 850px;
 
   margin: 0;
 
-  font-size: clamp(42px, 5vw, 72px);
-  line-height: 1.05;
-
+  font-size: clamp(42px, 5.2vw, 76px);
   font-weight: 400;
+
+  line-height: 1.04;
   letter-spacing: -0.045em;
 
-  color: #111111;
+  color: #111;
 }
 
-
-/* =========================================================
-   DESCRIPTION
-   ========================================================= */
+/* DESCRIPTION */
 
 .description {
-  max-width: 650px;
+  max-width: 620px;
 
-  margin-top: 32px;
+  margin: 30px 0 0;
 
-  font-size: 16px;
-  line-height: 1.7;
+  font-size: 15px;
+  line-height: 1.85;
 
-  color: #555555;
+  color: #666;
 }
 
-
-/* =========================================================
-   LINK
-   ========================================================= */
+/* LINK */
 
 .link {
   display: inline-flex;
@@ -86,8 +72,10 @@
   margin-top: 42px;
 
   font-size: 13px;
+  font-weight: 500;
 
-  color: #111111;
+  color: #111;
+  text-decoration: none;
 
   transition: gap 0.25s ease;
 }
@@ -100,48 +88,46 @@
   gap: 18px;
 }
 
+.link:focus-visible {
+  outline: 2px solid #6d86e8;
+  outline-offset: 5px;
+}
 
-/* =========================================================
-   VISUAL
-   ========================================================= */
+/* VISUAL */
 
 .visual {
   display: flex;
-
   justify-content: center;
   align-items: center;
+
+  min-width: 0;
 }
 
-
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
+/* TABLET */
 
 @media (max-width: 900px) {
   .about {
     grid-template-columns: 1fr;
-
     padding: 120px 6vw;
+    gap: 3rem;
   }
 
   .visual {
-    margin-top: 60px;
-
-    justify-content: flex-start;
+    margin-top: 20px;
   }
 }
 
+/* MOBILE */
 
 @media (max-width: 600px) {
   .about {
     min-height: auto;
-
     padding: 100px 24px;
   }
 
   .title {
-  font-size: clamp(36px, 9.5vw, 48px);
-  line-height: 1.08;
+    font-size: clamp(38px, 9vw, 52px);
+    line-height: 1.08;
   }
 
   .title br {
@@ -149,10 +135,11 @@
   }
 
   .description {
-    font-size: 15px;
+    font-size: 14px;
+    line-height: 1.8;
   }
 
   .visual {
-    margin-top: 50px;
+    margin-top: 10px;
   }
 }

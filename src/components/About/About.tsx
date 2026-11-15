@@ -1,3 +1,4 @@
+
 import styles from "./About.module.css";
 import AboutVisual from "./AboutVisual";
 
@@ -8,18 +9,26 @@ function About() {
         <p className={styles.label}>ABOUT</p>
 
         <h2 className={styles.title}>
-          I build at the intersection of medicine,
-          engineering, and artificial intelligence.
+          Understand the system.
+          <br />
+          Then build the solution.
         </h2>
 
         <p className={styles.description}>
-          My work combines a foundation in medical science,
-          engineering, software development, and
-          artificial intelligence.
+          I approach complex problems by first understanding
+          the systems behind them: their structure, relationships,
+          constraints, and behaviour.
+        </p>
+
+        <p className={styles.description}>
+          My background spans medical science, engineering,
+          and computational technologies. I bring these
+          perspectives together to develop intelligent systems
+          grounded in real-world problems.
         </p>
 
         <a href="#projects" className={styles.link}>
-          View Selected Work
+          Explore Selected Work
           <span>→</span>
         </a>
       </div>

@@ -40,9 +40,11 @@ function Experience() {
             </p>
 
             <p className={styles.description}>
-              Designed patient-specific medical implants and supported
-              surgical planning across cranial, maxillofacial, dental,
-              and cardiothoracic applications.
+              Worked at the intersection of medical imaging, computational
+              anatomy and patient-specific engineering. Translated radiological
+              data into accurate anatomical models, considering spatial
+              geometry, anatomical relationships and clinical requirements
+              in the design of surgical solutions.
             </p>
 
             <div className={styles.tags}>
@@ -81,9 +83,13 @@ function Experience() {
             </p>
 
             <p className={styles.description}>
-              Worked across mining equipment, product development,
-              technical sales, marketing, and customer engagement within
-              the crushing and screening industry.
+              <p className={styles.description}>
+                Developed an understanding of industrial crushing and screening
+                systems, exploring how mechanical components, material
+                characteristics and operating conditions interact to influence
+                equipment performance. Connected engineering principles with
+                industrial applications and technical product solutions.
+</p>
             </p>
 
             <div className={styles.tags}>
@@ -121,9 +127,10 @@ function Experience() {
             </p>
 
             <p className={styles.description}>
-              Worked with financial protection, investment, and
-              insurance products while developing client relationships
-              and translating financial needs into structured solutions.
+              Engaged with financial protection, investment and insurance
+              products, developing an understanding of how risk, uncertainty,
+              financial objectives and individual circumstances interact
+              in financial decision-making.
             </p>
 
             <div className={styles.tags}>
